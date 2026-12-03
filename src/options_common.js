@@ -380,7 +380,11 @@ const saveBindingValues = async () => {
     const ini = settings.getIni()
     const t = elm.getAttribute('data-type') || elm.type;
     if (elm.type === 'checkbox') {
-      ini[elm.id] = t === 'number' ? Number(elm.value) : elm.checked;
+      if (t === 'number') {
+        ini[elm.id] = elm.checked ? Number(elm.value) : 0;
+      } else {
+        ini[elm.id] = elm.checked;
+      }
     } else if (elm.type === 'radio') {
       if (elm.checked) {
         ini[elm.name] = t === 'number' ? Number(elm.value) : elm.value;
