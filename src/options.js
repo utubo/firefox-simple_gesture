@@ -314,7 +314,6 @@ const setupGestureList = () => {
 	toggleDoubleTapNote();
 	window.addEventListener('click', e => {
 		if (!e.target.classList) return;
-		if (wantsClick(e)) return;
 		if (e.target.classList.contains('with-checkbox')) return;
 		if (e.target.classList.contains('custom-gesture-edit')) {
 			changeState({dlg: 'editDlg', targetId: dataTargetId(e)});
