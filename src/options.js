@@ -34,7 +34,7 @@ let exData = { customGestureList: [] };
 
 // utils -------------
 const wantsClick = e => {
-	return ['INPUT', 'SELECT', 'BUTTON', 'LABEL'].includes(e?.target?.tagName);
+	return e?.target?.closest('.button,INPUT,SELECT,BUTTON,LABEL');
 };
 
 const timeout = {
@@ -353,7 +353,7 @@ SimpleGesture.onStart = e => {
 	if (wantsClick(e)) return;
 	timeout.disable();
 	safePreventDefault(e);
-	return false;
+	return true;
 };
 SimpleGesture.onInput = e => {
 	if (!target) return;
@@ -370,7 +370,7 @@ SimpleGesture.onInput = e => {
 	$dupName.textContent = dup ? `\u00a0(${dup})` : '';
 	toggleClass(dup, 'dup', $inputedGesture, $inputedFingers);
 	safePreventDefault(e);
-	return false;
+	return true;
 };
 let touchEndTimer = null;
 SimpleGesture.onEnd = e => {
@@ -391,7 +391,7 @@ SimpleGesture.onEnd = e => {
 		}
 	}
 	safePreventDefault(e);
-	return false;
+	return true;
 };
 SimpleGesture.isNowaitSingleTap = () => false;
 
