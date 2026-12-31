@@ -100,6 +100,9 @@
 	"newTabOnLastTabClose": {
 		"message": "Новая вкладка при закрытии последней"
 	},
+	"notWorksOnLatestFF": {
+		"message": "Эта функция не работает в последней версии Firefox для Android."
+	},
 	"Switch": {
 		"message": "Переключить"
 	},

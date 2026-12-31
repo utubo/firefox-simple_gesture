@@ -100,6 +100,9 @@
 	"newTabOnLastTabClose": {
 		"message": "Neuer Tab beim Schließen des letzten Tabs"
 	},
+	"notWorksOnLatestFF": {
+		"message": "Diese Funktion funktioniert in der neuesten Version von Firefox für Android nicht."
+	},
 	"Switch": {
 		"message": "WECHSELN"
 	},
