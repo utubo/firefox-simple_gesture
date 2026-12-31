@@ -63,8 +63,8 @@ const safePreventDefault = e => {
 }
 
 // utils for Simple gesture
-const reloadAllTabsIni = () => {
-	browser.runtime.sendMessage('reloadAllTabsIni');
+const invalidateIni = () => {
+	browser.runtime.sendMessage('invalidateIni');
 	SimpleGesture.loadIni();
 };
 
@@ -426,7 +426,7 @@ const deleteCustomGesture = id => {
 			SimpleGesture.ini.gestures[g] = null;
 		}
 	}
-	reloadAllTabsIni();
+	invalidateIni();
 };
 dlgs.editDlg = {
 	targetId: null,
@@ -483,7 +483,7 @@ dlgs.editDlg = {
 		browser.storage.local.set(details);
 		// update list
 		byId(`${c.id}_caption`).textContent = c.title;
-		reloadAllTabsIni(); // for toast
+		invalidateIni(); // for toast
 	},
 	init() {
 		byId('addCustomGesture').addEventListener('click', addCustomGesture);
@@ -858,7 +858,7 @@ const mySettings = {
 	},
 	onSaveComplete() {
 		browser.storage.local.set({ simple_gesture_exdata: exData });
-		resetTimer('reloadAllTabsIni', reloadAllTabsIni, 1000);
+		resetTimer('invalidateIni', invalidateIni, 1000);
 	},
 };
 

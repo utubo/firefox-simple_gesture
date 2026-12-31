@@ -48,13 +48,6 @@ if (typeof browser === 'undefined') {
 
 	// For suspended tabs
 	let iniTimestamp = await sessionValue('iniTimestamp', Date.now());
-	const reloadIni = tabId => {
-		browser.scripting.executeScript({
-			target: { tabId: tabId },
-			args: [iniTimestamp],
-			func: (iniTimestamp) => SimpleGesture.loadIni(iniTimestamp)
-		});
-	};
 	// and For switch to last tab
 	const previousTabIds = await sessionValue('previousTabIds', []);
 	let currentTabId = await sessionValue('currentTabId', -1)
@@ -62,7 +55,10 @@ if (typeof browser === 'undefined') {
 		currentTabId = (await browser.tabs.query({ active: true }))[0]?.id;
 	}
 	browser.tabs.onActivated.addListener(e => {
-		reloadIni(e.tabId);
+		browser.tabs.sendMessage(e.tabId, {
+			type: 'TAB_ACTIVATED',
+			iniTimestamp,
+		}).catch(() => {});
 		// actriveInfo.previousTabId is not supported in FF for Android!
 		// previousTabId = e.previousTabId;
 		if (currentTabId !== e.tabId) {
@@ -323,21 +319,9 @@ if (typeof browser === 'undefined') {
 		openAddonSettings() {
 			browser.tabs.create({ active: true, url: 'options.html' });
 		},
-		async reloadAllTabsIni() {
+		async invalidateIni() {
 			iniTimestamp = Date.now();
 			browser.storage.session.set({ iniTimestamp });
-			const tabs = await browser.tabs.query({ active: true });
-			if (tabs[0]) {
-				reloadIni(tabs[0].id);
-			}
-			// DO NOT SEND MESSAGE TOO MANY TABS.
-			// const tabs = await browser.tabs.query({});
-			// for (let tab of tabs) {
-			// 	browser.scripting.executeScript({
-			// 		target: tab.id,
-			// 		func: () => SimpleGesture.loadIni()
-			// 	});
-			// }
 		},
 		async customGesture(arg) {
 			const key = 'simple_gesture_' + arg.command;

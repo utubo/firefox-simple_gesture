@@ -864,6 +864,12 @@ if (typeof browser === 'undefined') {
 		}
 	};
 
+	browser.runtime.onMessage.addListener((msg) => {
+		if (msg?.type === 'TAB_ACTIVATED') {
+			SimpleGesture.loadIni(msg?.iniTimestamp);
+		}
+	});
+
 	SimpleGesture.isDelaySingleTap = () => {
 		for (const [k, v] of Object.entries(SimpleGesture.ini.gestures)) {
 			if (k.indexOf('W') === -1) continue;

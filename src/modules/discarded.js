@@ -1,8 +1,7 @@
 const url = location.search.substring(1);
-document.title = url;
-document.addEventListener('visibilitychange', () => {
-	if (document.visibilityState === 'visible') {
+document.title = url.replace(/^https?:\/\/(www\.)?/, '');
+browser.runtime.onMessage.addListener((msg) => {
+	if (msg?.type === 'TAB_ACTIVATED') {
 		location.replace(url);
 	}
 });
-
